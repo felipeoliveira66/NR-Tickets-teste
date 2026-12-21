@@ -1,4 +1,4 @@
-from crud import *
+from ticket import *
 
 def exibir_menu():
     print("\n" + "=" * 45)
