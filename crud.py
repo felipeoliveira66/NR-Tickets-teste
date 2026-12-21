@@ -175,7 +175,43 @@ def excluir_ticket() -> bool:
             return True
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha ao excluir ticket: {erro}")
-        
+
+def buscar_ticket_por_nome() -> bool:
+    print(f"=== BUSCAR TICKET ===")
+
+    termo = input("\nDigite o nome para buscar o ticket: ")
+
+    if not termo:
+        print("[AVISO] Você precisa adicionar um nome!")
+        return False
+
+    try:
+        with sqlite3.connect(NOME_TICKET) as db:
+            cur = db.cursor()
+            cur.execute("SELECT cod, nome, setor, description FROM tickets WHERE nome LIKE ? ORDER BY nome;", (f"%{termo}%",))
+
+            primeiro = cur.fetchone()
+            if not primeiro:
+                print(f"[WARNING] Nenhum ticket foi encontrado com '{termo}'.")
+                return True
+
+           
+            print(f"\n" + "=" * 75)
+            print(f"{'CÓD':<6} {'NOME':<28} {'SETOR':<28} {'DESCRIPTION':>8}")
+            print(f"-" * 75)
+
+            vcod, vnome, valtura = primeiro
+            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+
+            for vcod, vnome, valtura in cur:
+                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+ 
+            print(f"\n" + "=" * 75)
+            return True
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha ao buscar no banco! {erro}")
+        return False
+
 
 
 
