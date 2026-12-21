@@ -30,19 +30,19 @@ def main():
         match opcao:
             case "1":  #Abrir Ticket
                 if not abrir_ticket():
-                    print("\n[ERRO] Não foi possível cadastrar a pessoa. ")
+                    print("\n[ERRO] Não foi possível abrir o ticket. ")
 
             case "2":  #Tickets em aberto
                 if not tickets_abertos():
-                    print("\n[ERRO] Não foi possível mostrar a listagem. ")
+                    print("\n[ERRO] Não foi possível mostrar os tickets abertos. ")
 
             case "3":  #Atualizar ticket
                 if not atualizar_ticket():
-                    print("\n[ERRO] Não foi possível atualizar a pessoa. ")
+                    print("\n[ERRO] Não foi possível atualizar o ticket. ")
 
             case "4":  #Excluir Ticket
                 if not excluir_ticket():
-                    print("\n[ERRO] Não foi possível excluir a pessoa. ")
+                    print("\n[ERRO] Não foi possível excluir o ticket. ")
 
             case "5":  #Busca pelo nome
                 if not buscar_ticket_por_nome():

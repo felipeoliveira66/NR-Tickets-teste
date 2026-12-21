@@ -6,11 +6,28 @@ def criar_banco() -> bool:
     try:
         with sqlite3.connect(NOME_TICKET) as db:
             cur = db.cursor()
-            cur.execute("CREATE TABLE IF NOT EXISTS tickets (cod INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, setor, description REAL NOT NULL);")
+            cur.execute("CREATE TABLE IF NOT EXISTS tickets (cod INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, setor TEXT NOT NULL, description TEXT NOT NULL);")
             return True
     except sqlite3.Error as erro:
         print(f"Falha na criação do ticket {erro}")
         return False
+
+
+def cadastro_em_massa():
+    cad_tickets = [
+        ("1", "Gustavo", "TI", "?"),
+        ("2", "Gabriela", "Adm", "?"),
+        ("3", "Felipe", "Engenharia", "?"),
+        ("4", "Pedro", "Recep", "?"),
+    ]
+
+
+    try: 
+        with sqlite3.connect(NOME_TICKET) as db:
+            cur = db.cursor()
+            cur.executemany("INSERT INTO tickets (cod, nome, setor, description) VALUES (?, ?, ?, ?)", cad_tickets)
+    except sqlite3.Error as erro:
+        print("[ERRO] Falha ao fazer cadastro em massa. ")  
 
 
 def abrir_ticket() -> bool:
@@ -18,12 +35,12 @@ def abrir_ticket() -> bool:
     print("\nRegistre o que você precisa. O time responsável acompanhará por aqui.")
     print("=" * 75)
     val_titulo = input("Título da solicitação: ").strip()
-    if not val_titulo():
+    if not val_titulo:
         print(f"[ERRO] É preciso informar um título para o chamado!")
         return False
 
     val_nome = input("Seu nome: ").strip()
-    if not val_nome():
+    if not val_nome:
         print(f"[ERRO] Informe o seu nome! ")
         return False
 
@@ -37,7 +54,7 @@ def abrir_ticket() -> bool:
         pass
 
     val_setor = input("Informe o seu setor: ").strip()
-    if not val_setor():
+    if not val_setor:
         print(f"[ERRO] Informe o seu setor! ")
         return False
 
@@ -51,14 +68,14 @@ def abrir_ticket() -> bool:
         pass
 
     val_description = input("Descrição: ").strip()
-    if not val_description():
+    if not val_description:
         print(f"[ERRO] É necessário descrever o seu problema! ")
         return False
 
     try:
         with sqlite3.connect(NOME_TICKET) as db:
             cur = db.cursor()
-            cur.execute("INSERT INTO tickets (nome, setor, description) VALUES (?, ?)",(val_nome, val_setor, val_description))
+            cur.execute("INSERT INTO tickets (nome, setor, description) VALUES (?, ?, ?)",(val_nome, val_setor, val_description))
             print(f"[Sucesso] {val_nome}, seu ticket foi enviado com sucesso!")
             return True
     except sqlite3.Error as erro:
@@ -72,7 +89,7 @@ def tickets_abertos() -> bool:
             cur = db.cursor()
             cur.execute("SELECT cod, nome, setor, description FROM tickets ORDER BY nome;")
             primeiro = cur.fetchone()
-            if not primeiro():
+            if not primeiro:
                 print(f"[AVISO] Nenhum ticket aberto!")
                 return True
 
@@ -80,11 +97,11 @@ def tickets_abertos() -> bool:
             print(f"{'COD':<6} {'NOME':<28} {'SETOR':<28} {'DESCRIPTION':>8}")
             print(f"-" * 75)
 
-            vcod, vnome, valtura = primeiro
-            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+            vcod, vnome, vsetor, vdescription = primeiro
+            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
 
-            for vcod, vnome, valtura in cur:
-                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+            for vcod, vnome, vsetor, vdescription in cur:
+                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
  
             print(f"\n" + "=" * 75)
             return True
@@ -98,7 +115,7 @@ def atualizar_ticket() -> bool:
     tickets_abertos()
 
     entrada_cod = input("Informe o código do ticket:").strip()
-    if not entrada_cod():
+    if not entrada_cod:
         print(f"[ERRO] Código inválido!")
         return False
 
@@ -155,7 +172,7 @@ def excluir_ticket() -> bool:
         with sqlite3.connect(NOME_TICKET) as db:
             cur = db.cursor()
             cur.execute("SELECT nome, setor, description FROM tickets WHERE cod = ?;", (vcod,))
-            ticket = cur.fetchone
+            ticket = cur.fetchone()
 
             if not ticket:
                 print(f"[ERRO] Ticket com o código {vcod} não encontrado!")
@@ -164,14 +181,14 @@ def excluir_ticket() -> bool:
             vnome, vsetor, vdescription = ticket
             print(f"\nTicket {vcod} encontrado.")
 
-            conf = input("Deseja excluir o ticket? s/N")
+            conf = input("Deseja excluir o ticket? s/N: ")
 
-            if conf != "s" "S":
+            if conf not in ("s" "S"):
                 print(f"[AVISO] Processo de exclusão cancelado!")
                 return True
 
             cur.execute("DELETE FROM tickets WHERE cod = ?;", (vcod,))
-            print(f"[AVISO Ticket {vcod} foi excluido com sucesso!]")
+            print(f"[AVISO] Ticket {vcod} foi excluido com sucesso!")
             return True
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha ao excluir ticket: {erro}")
@@ -201,10 +218,10 @@ def buscar_ticket_por_nome() -> bool:
             print(f"-" * 75)
 
             vcod, vnome, valtura = primeiro
-            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
 
             for vcod, vnome, valtura in cur:
-                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
  
             print(f"\n" + "=" * 75)
             return True
@@ -213,6 +230,5 @@ def buscar_ticket_por_nome() -> bool:
         return False
 
 
-
-
+    
 
