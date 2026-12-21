@@ -45,7 +45,7 @@ def main():
                     print("\n[ERRO] Não foi possível excluir a pessoa. ")
 
             case "5":  #Busca pelo nome
-                if not buscar_pessoa_por_nome():
+                if not buscar_ticket_por_nome():
                     print("\n[ERRO] Não foi possível buscar a pessoa pelo nome. ")
 
             case "0":  #Sair do sistema
