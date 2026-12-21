@@ -140,5 +140,43 @@ def atualizar_ticket() -> bool:
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha no banco: {erro}")
 
+def excluir_ticket() -> bool:
+    print(f"=== EXCLUIR TICKET ===")
+
+    tickets_abertos()
+    entrada_cod = input("Digite o código do ticket:").strip()
+    if not entrada_cod.isdigit():
+        print(f"[ERRO] Não foi possível exluir o ticket.")
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with sqlite3.connect(NOME_TICKET) as db:
+            cur = db.cursor()
+            cur.execute("SELECT nome, setor, description FROM tickets WHERE cod = ?;", (vcod,))
+            ticket = cur.fetchone
+
+            if not ticket:
+                print(f"[ERRO] Ticket com o código {vcod} não encontrado!")
+                return False
+
+            vnome, vsetor, vdescription = ticket
+            print(f"\nTicket {vcod} encontrado.")
+
+            conf = input("Deseja excluir o ticket? s/N")
+
+            if conf != "s" "S":
+                print(f"[AVISO] Processo de exclusão cancelado!")
+                return True
+
+            cur.execute("DELETE FROM tickets WHERE cod = ?;", (vcod,))
+            print(f"[AVISO Ticket {vcod} foi excluido com sucesso!]")
+            return True
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha ao excluir ticket: {erro}")
+        
+
+
 
 
