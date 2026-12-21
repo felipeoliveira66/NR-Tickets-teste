@@ -98,3 +98,47 @@ def atualizar_ticket() -> bool:
     tickets_abertos()
 
     entrada_cod = input("Informe o código do ticket:").strip()
+    if not entrada_cod():
+        print(f"[ERRO] Código inválido!")
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with sqlite3.connect(NOME_TICKET) as db:
+            cur = db.cursor()
+            cur.execute("SELECT nome, setor, description FROM tickets WHERE cod =?;", (vcod,))
+            tickets = cur.fetchone()
+
+            if not tickets:
+                print(f"[ERRO] Ticket com o código {vcod} não foi encontrado!")
+                return False
+
+            vnome, vsetor, vdescription = tickets
+
+            print(f"[ALERTA] Pressione ENTER sem digitar nada para manter as informações atuais.")
+
+
+            nnome = input(f"Novo nome [{vnome}]:").strip()
+
+            if not nnome:
+                nnome = vnome
+
+            nsetor = input(f"Novo setor [{vsetor}]:").strip()
+
+            if not nsetor:
+                nsetor = vsetor
+
+            ndescription = input(f"Descrição do problema [{vdescription}]:").strip()
+
+            if not ndescription:
+                ndescription = vdescription
+
+            cur.execute("UPDATE tickets SET nome = ?, setor = ?, description = ? WHERE cod=?;",(nnome, nsetor, ndescription, vcod))
+            print(f"O {tickets}: {vcod} foi alterado com sucesso!")
+
+    except sqlite3.Error as erro:
+        print(f"[ERRO] Falha no banco: {erro}")
+
+
+
