@@ -6,7 +6,8 @@ Login com senha hasheada (SHA-256)
 CRUD completo de tickets (criar, listar, atualizar, excluir)
 Busca de tickets por nome
 Cadastro em massa de tickets
-Estrutura
+Estrutura 
+
 ├── __main__.py
 ├── ticket.py      # CRUD + execução principal
 ├── auth.py        # Funções de autenticação (login, cadastro)
