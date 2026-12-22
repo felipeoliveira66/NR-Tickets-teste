@@ -98,10 +98,10 @@ def tickets_abertos() -> bool:
             print(f"-" * 75)
 
             vcod, vnome, vsetor, vdescription = primeiro
-            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
+            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
 
             for vcod, vnome, vsetor, vdescription in cur:
-                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
+                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
  
             print(f"\n" + "=" * 75)
             return True
@@ -221,7 +221,7 @@ def buscar_ticket_por_nome() -> bool:
             print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
 
             for vcod, vnome, vsetor, vdescription in cur:
-                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
+                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
  
             print(f"\n" + "=" * 75)
             return True
