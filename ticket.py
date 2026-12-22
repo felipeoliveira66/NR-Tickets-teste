@@ -217,10 +217,10 @@ def buscar_ticket_por_nome() -> bool:
             print(f"{'CÓD':<6} {'NOME':<28} {'SETOR':<28} {'DESCRIPTION':>8}")
             print(f"-" * 75)
 
-            vcod, vnome, valtura = primeiro
+            vcod, vnome, vsetor, vdescription = primeiro
             print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
 
-            for vcod, vnome, valtura in cur:
+            for vcod, vnome, vsetor, vdescription in cur:
                 print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}") # type: ignore
  
             print(f"\n" + "=" * 75)
