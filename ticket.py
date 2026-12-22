@@ -1,4 +1,5 @@
 import sqlite3
+from auth import *
 
 NOME_TICKET = "ticket.db"
 
@@ -6,7 +7,9 @@ def criar_banco() -> bool:
     try:
         with sqlite3.connect(NOME_TICKET) as db:
             cur = db.cursor()
-            cur.execute("CREATE TABLE IF NOT EXISTS tickets (cod INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, setor TEXT NOT NULL, description TEXT NOT NULL);")
+            cur.execute("""CREATE TABLE IF NOT EXISTS usuarios (cod INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL UNIQUE, senha_hash TEXT NOT NULL)""")
+            
+            cur.execute("""CREATE TABLE IF NOT EXISTS tickets (cod INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, setor TEXT NOT NULL, description TEXT NOT NULL);""")
             return True
     except sqlite3.Error as erro:
         print(f"Falha na criação do ticket {erro}")
@@ -93,17 +96,17 @@ def tickets_abertos() -> bool:
                 print(f"[AVISO] Nenhum ticket aberto!")
                 return True
 
-            print(f"\n" + "=" * 75)
-            print(f"{'COD':<6} {'NOME':<28} {'SETOR':<28} {'DESCRIPTION':>8}")
-            print(f"-" * 75)
+            print(f"\n" + "=" * 90)
+            print(f"{'COD':<6} {'NOME':<15} {'SETOR':<28} {'DESCRIPTION':>2}")
+            print(f"-" * 90)
 
             vcod, vnome, vsetor, vdescription = primeiro
-            print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+            print(f"{vcod:<6} {vnome:<15} {vsetor:<28} {vdescription:>2}")
 
             for vcod, vnome, vsetor, vdescription in cur:
-                print(f"{vcod:<6} {vnome:<28} {vsetor:<28} {vdescription:>8}")
+                print(f"{vcod:<6} {vnome:<15} {vsetor:<28} {vdescription:>2}")
  
-            print(f"\n" + "=" * 75)
+            print(f"\n" + "=" * 90)
             return True
     except sqlite3.Error as erro:
         print(f"[ERRO] Falha ao acessar os tickets {erro}")
@@ -183,7 +186,7 @@ def excluir_ticket() -> bool:
 
             conf = input("Deseja excluir o ticket? s/N: ")
 
-            if conf not in ("s" "S"):
+            if conf not in ("s", "S"):
                 print(f"[AVISO] Processo de exclusão cancelado!")
                 return True
 
@@ -229,6 +232,31 @@ def buscar_ticket_por_nome() -> bool:
         print(f"[ERRO] Falha ao buscar no banco! {erro}")
         return False
 
+
+# ===== EXECUÇÃO =====
+criar_banco()
+
+db = sqlite3.connect(NOME_TICKET)
+cur = db.cursor()
+
+print("==== LOGIN ====")
+nome = input("Usuário: ")
+senha = getpass.getpass("Senha: ")
+if not login(cur, nome, senha):
+    print("[ERRO] Credenciais inválidas!")
+else:
+    print(f"[OK] Bem-vindo, {nome}!")
+    while True:
+        print("\n1. Abrir ticket\n2. Ver tickets\n3. Atualizar\n4. Excluir\n5. Buscar\n0. Sair")
+        op = input("Opção: ")
+        if op == "1": abrir_ticket()
+        elif op == "2": tickets_abertos()
+        elif op == "3": atualizar_ticket()
+        elif op == "4": excluir_ticket()
+        elif op == "5": buscar_ticket_por_nome()
+        elif op == "0": break
+
+db.close()
 
     
 
