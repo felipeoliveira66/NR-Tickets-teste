@@ -1,68 +1,60 @@
-Esté sistema ele funciona como um sistema de chamados baseado em tickets. 
-Você consegue gerar os tickets e eles ficam armazenados dentro do banco de dados sqlite
+🎫 Sistema de Tickets
+Sistema de gerenciamento de chamados (tickets) via terminal, com banco de dados SQLite e autenticação de usuário.
 
-Após você iniciar o programa você aparecerá uma tela de login, peço para que realize o login informando usuário e senha, somente assim você terá acesso ao sistema de ticket.
+Funcionalidades
+Login com senha hasheada (SHA-256)
+CRUD completo de tickets (criar, listar, atualizar, excluir)
+Busca de tickets por nome
+Cadastro em massa de tickets
+Estrutura
+├── __main__.py
+├── ticket.py      # CRUD + execução principal
+├── auth.py        # Funções de autenticação (login, cadastro)
+└── ticket.db      # Banco de dados SQLite (criado automaticamente)
 
-Ao entrar você verá uma tela como essa. 
-=============================================
-NR Tickets         CHAMADO TICKETS
-=============================================
-1 - Abrir ticket
-2 - Tickets em aberto
-3 - Atualizar ticket
-4 - Excluir ticket
-5 - Busca por nome
-0 - Sair
-=============================================
-Escolha uma opção: 
+Requisitos
+Python 3.x
+Bibliotecas padrão (sqlite3, hashlib, getpass) — sem dependências externas
+Como executar
+python __main__.py
 
-É bem intuitivo, basta selecionar a opção que deseja e o próprio programa te guia. 
+Na primeira execução, o banco ticket.db é criado automaticamente.
 
-Opção 1 (Abrir Ticket): Aparece uma opção de entrada "Título da solicitação" aqui você deverá colocar o título do assunto que você deseja tratar Ex: Teclado não funciona. 
- 
- === NOVA SOLICITAÇÃO ===
+Como cadastrar um usuário
+Ainda não há tela de cadastro. Para criar um usuário manualmente, execute:
 
-Registre o que você precisa. O time responsável acompanhará por aqui.
-===========================================================================
-Título da solicitação: Teclado não funciona
+from auth import cadastrar_usuario
+import sqlite3
 
-Logo após aparecerá uma nova entrada e essa é para você se identificar informando o seu nome.
-Depois aparecerá outra entrada e essa é para você informar o setor que você trabalha dentro da +NR (Plus Natural Resource). 
+db = sqlite3.connect("ticket.db")
+cur = db.cursor()
+cadastrar_usuario(cur, "admin", "sua_senha")
+db.commit()
+db.close()
 
-Título da solicitação: Teclado não funciona
-Seu nome: Felipe
-Informe o seu setor: Engenheiro de Software
+Depois é só logar com o usuário e senha definidos.
 
-Novamente aparecer outra entrada e nela você precisará descrever o seu problema. 
+Menu
+Após o login, o menu apresenta:
 
-Título da solicitação: Teclado não funciona
-Seu nome: Felipe
-Informe o seu setor: Engenheiro de Software
-Descrição: Teclado com algumas teclas falhando e dando double click
+Opção	Ação
+1	Abrir novo ticket
+2	Ver tickets abertos
+3	Atualizar ticket
+4	Excluir ticket
+5	Buscar ticket por nome
+0	Sair
 
-Pronto! Seu ticket foi enviado e o setor responsável irá se prontificar a resolver o seu problema o mais rápido possível. 
+Schema do banco
+Tabela usuarios
+Coluna	Tipo	Restrição
+cod	INTEGER	PRIMARY KEY, AUTOINCREMENT
+nome	TEXT	NOT NULL, UNIQUE
+senha_hash	TEXT	NOT NULL
 
- === NOVA SOLICITAÇÃO ===
-
-Registre o que você precisa. O time responsável acompanhará por aqui.
-===========================================================================
-Título da solicitação: Teclado não funciona
-Seu nome: Felipe
-Informe o seu setor: Engenheiro de Software
-Descrição: Teclado com algumas teclas falhando e dando double click
-[Sucesso] Felipe, seu ticket foi enviado com sucesso!
-Pressione ENTER para continuar... 
-
-Opção 2 (Tickets em aberto): Aqui você poderá visualizar os tickets que estão aberto. 
-
-==========================================================================================
-COD    NOME            SETOR                        DESCRIPTION
-------------------------------------------------------------------------------------------
-2      Felipe          Recepção                     Tela azul
-4      Felipe          Engenheiro de Software       Teclado com algumas teclas falhando e dando double click
-3      Rafaela         Marketing                    Funcionou
-
-==========================================================================================
-Pressione ENTER para continuar... 
-
-Opção 3 (Atualizar ticket)
+Tabela tickets
+Coluna	Tipo	Restrição
+cod	INTEGER	PRIMARY KEY, AUTOINCREMENT
+nome	TEXT	NOT NULL
+setor	TEXT	NOT NULL
+description	TEXT	NOT NULL
