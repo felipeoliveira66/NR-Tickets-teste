@@ -8,9 +8,12 @@ Busca de tickets por nome
 Cadastro em massa de tickets
 Estrutura 
 
-├── __main__.py
-├── ticket.py      # CRUD + execução principal
-├── auth.py        # Funções de autenticação (login, cadastro)
+├── __main__.py 
+
+├── ticket.py      # CRUD + execução principal 
+
+├── auth.py        # Funções de autenticação (login, cadastro) 
+
 └── ticket.db      # Banco de dados SQLite (criado automaticamente)
 
 Requisitos
