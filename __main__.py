@@ -1,16 +1,17 @@
 from ticket import *
+from auth import login
 
 def exibir_menu():
-    print("\n" + "=" * 45)
-    print("NR Tickets         CHAMADO TICKETS")
-    print("=" * 45)
-    print("1 - Abrir ticket")
-    print("2 - Tickets em aberto")
-    print("3 - Atualizar ticket")
-    print("4 - Excluir ticket")
-    print("5 - Busca por nome")
-    print("0 - Sair")
-    print("=" * 45)
+    print("\n" + "=" * 60)
+    print(f"|NR Tickets     |    CHAMADO TICKETS    |   User: {nome}  |")
+    print("=" * 60)
+    print("1 - Abrir ticket                                           |")
+    print("2 - Tickets em aberto                                      |")
+    print("3 - Atualizar ticket                                       |")
+    print("4 - Excluir ticket                                         |")
+    print("5 - Busca por nome                                         |")
+    print("0 - Sair                                                   |")
+    print("=" * 60)
 
 
 

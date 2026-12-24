@@ -1,4 +1,4 @@
-import sqlite3
+import sqlite3, textwrap
 from auth import *
 
 NOME_TICKET = "ticket.db"
