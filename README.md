@@ -63,13 +63,13 @@ description	TEXT	NOT NULL
 ## EXECUÇÃO 
 
 Linux/MacOS - 
-# Clonar o repositório
+Clonar o repositório
 git clone -b minha-feature https://github.com/felipeoliveira66/NR-Tickets-teste.git
 
-# Entrar na pasta
+Entrar na pasta
 cd NR-Tickets-teste
 
-# Executar o sistema
+Executar o sistema
 python3 __main__.py 
 
 Windowns - 
