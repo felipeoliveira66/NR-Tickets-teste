@@ -14,7 +14,7 @@ Estrutura
 └── ticket.db      # Banco de dados SQLite (criado automaticamente)
 
 Requisitos
-Python 3.x
+Python 3.10
 Bibliotecas padrão (sqlite3, hashlib, getpass) — sem dependências externas
 Como executar
 python __main__.py
@@ -58,4 +58,25 @@ Coluna	Tipo	Restrição
 cod	INTEGER	PRIMARY KEY, AUTOINCREMENT
 nome	TEXT	NOT NULL
 setor	TEXT	NOT NULL
-description	TEXT	NOT NULL
+description	TEXT	NOT NULL 
+
+## EXECUÇÃO 
+
+Linux/MacOS - 
+# Clonar o repositório
+git clone -b minha-feature https://github.com/felipeoliveira66/NR-Tickets-teste.git
+
+# Entrar na pasta
+cd NR-Tickets-teste
+
+# Executar o sistema
+python3 __main__.py 
+
+Windowns - 
+Abra o PowerShell e siga as instruções abaixo
+
+git clone -b minha-feature https://github.com/felipeoliveira66/NR-Tickets-teste.git
+
+cd NR-Tickets-teste
+
+python __main__.py
